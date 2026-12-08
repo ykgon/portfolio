@@ -1,4 +1,4 @@
-/* updated: 2026-11-17 */
+/* updated: 2026-12-08 */
 :root {
   --bg: #ffffff;
   --bg-soft: #f8fafc;
@@ -11,7 +11,10 @@
   --accent-secondary: #7c3aed;
   --accent-soft: #eff6ff;
   --radius: 12px;
-  --inner: 860px;
+  --inner: 60rem;
+  --gutter: clamp(1rem, 3vw, 2rem);
+  --section-space: clamp(3rem, 7vw, 5rem);
+  --card-space: clamp(1.25rem, 3vw, 2rem);
   --font-sans: "Noto Sans JP", system-ui, -apple-system, sans-serif;
 }
 
@@ -27,8 +30,8 @@ html {
 body {
   margin: 0;
   font-family: var(--font-sans);
-  font-size: 16px;
-  line-height: 1.9;
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  line-height: 1.85;
   color: var(--ink);
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
@@ -46,6 +49,7 @@ h3 {
 
 p {
   margin: 0;
+  overflow-wrap: anywhere;
 }
 
 ul {
@@ -68,7 +72,7 @@ img {
   width: 100%;
   max-width: var(--inner);
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 var(--gutter);
 }
 
 /* ---------- header ---------- */
@@ -104,7 +108,7 @@ img {
   display: inline-block;
   padding: 6px 12px;
   border-radius: 8px;
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 500;
   color: var(--muted);
   transition: background 0.18s ease, color 0.18s ease;
@@ -117,7 +121,7 @@ img {
 
 /* ---------- hero ---------- */
 .hero {
-  padding: 88px 0 72px;
+  padding: var(--section-space) 0;
   background: linear-gradient(180deg, #ffffff 0%, var(--bg-soft) 100%);
   border-bottom: 1px solid var(--line);
 }
@@ -125,7 +129,7 @@ img {
 .hero-inner {
   display: flex;
   align-items: flex-start;
-  gap: 44px;
+  gap: clamp(1.5rem, 4vw, 3rem);
 }
 
 .hero-main {
@@ -134,12 +138,12 @@ img {
 }
 
 .hero-photo {
-  flex: 0 0 200px;
+  flex: 0 0 clamp(10rem, 20vw, 13rem);
   margin: 0;
 }
 
 .hero-photo img {
-  width: 200px;
+  width: 100%;
   height: auto;
   border-radius: 16px;
   border: 1px solid var(--line);
@@ -147,7 +151,7 @@ img {
 }
 
 .eyebrow {
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -156,7 +160,7 @@ img {
 }
 
 .hero-name {
-  font-size: 40px;
+  font-size: clamp(1.875rem, 1.5rem + 1.5vw, 2.75rem);
   font-weight: 700;
   letter-spacing: 0.06em;
   display: flex;
@@ -167,7 +171,7 @@ img {
 }
 
 .hero-name-en {
-  font-size: 15px;
+  font-size: 0.9375rem;
   font-weight: 500;
   letter-spacing: 0.12em;
   color: var(--muted);
@@ -183,7 +187,7 @@ img {
 
 /* ---------- sections ---------- */
 .section {
-  padding: 76px 0;
+  padding: var(--section-space) 0;
 }
 
 .section-soft {
@@ -193,9 +197,9 @@ img {
 }
 
 .section-title {
-  font-size: 24px;
+  font-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.75rem);
   letter-spacing: 0.06em;
-  margin-bottom: 36px;
+  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
   padding-left: 14px;
   border-left: 4px solid var(--accent);
 }
@@ -203,7 +207,7 @@ img {
 /* ---------- skills ---------- */
 .skill-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
   gap: 16px;
 }
 
@@ -216,7 +220,7 @@ img {
 }
 
 .skill-card h3 {
-  font-size: 15px;
+  font-size: 0.9375rem;
   letter-spacing: 0.04em;
   margin-bottom: 14px;
 }
@@ -229,7 +233,7 @@ img {
 }
 
 .tags li {
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 500;
   line-height: 1.5;
   padding: 4px 11px;
@@ -256,7 +260,7 @@ img {
   background: #ffffff;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 30px 30px 28px;
+  padding: var(--card-space);
   box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
 }
 
@@ -265,13 +269,13 @@ img {
 }
 
 .project-title {
-  font-size: 19px;
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
   letter-spacing: 0.03em;
   margin-bottom: 10px;
 }
 
 .affiliation {
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--muted);
   margin-bottom: 20px;
 }
@@ -286,8 +290,18 @@ img {
 }
 
 .project .meta {
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--muted);
+}
+
+/* Keep long Japanese paragraphs readable even on wide screens. */
+.project > p,
+.project > .meta {
+  max-width: 42em;
+}
+
+.hero-body {
+  max-width: 38em;
 }
 
 /* ---------- figure ---------- */
@@ -310,7 +324,7 @@ img {
 
 .figure figcaption {
   margin-top: 10px;
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--muted);
   text-align: center;
 }
@@ -352,20 +366,20 @@ img {
 
 .career dt {
   flex: 0 0 200px;
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 500;
   color: var(--muted);
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .career dd {
   margin: 0;
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 
 .career-note {
   margin-top: 24px;
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--muted);
 }
 
@@ -374,7 +388,7 @@ img {
   border: 1px solid var(--accent);
   border-radius: 16px;
   background: #ffffff;
-  padding: 32px;
+  padding: var(--card-space);
   box-shadow: 0 2px 10px rgba(37, 99, 235, 0.06);
 }
 
@@ -382,7 +396,7 @@ img {
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: 21px;
+  font-size: 1.3125rem;
   letter-spacing: 0.06em;
   margin-bottom: 28px;
 }
@@ -443,13 +457,13 @@ img {
 }
 
 .contact-label {
-  font-size: 12px;
+  font-size: 0.75rem;
   line-height: 1.5;
   color: var(--muted);
 }
 
 .contact-value {
-  font-size: 15px;
+  font-size: 0.9375rem;
   font-weight: 700;
   line-height: 1.6;
   color: var(--ink-strong);
@@ -481,7 +495,7 @@ img {
   border: 1px solid var(--line);
   border-radius: 10px;
   background: #f1f5f9;
-  font-size: 15px;
+  font-size: 0.9375rem;
   font-weight: 700;
   color: var(--ink);
   transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
@@ -509,7 +523,7 @@ img {
 
 .footer-name {
   font-weight: 700;
-  font-size: 17px;
+  font-size: 1.0625rem;
   letter-spacing: 0.1em;
   background: linear-gradient(90deg, var(--accent-strong), var(--accent-secondary));
   -webkit-background-clip: text;
@@ -519,17 +533,13 @@ img {
 
 .footer-role {
   margin-top: 4px;
-  font-size: 13px;
+  font-size: 0.8125rem;
   letter-spacing: 0.12em;
   color: var(--muted);
 }
 
 /* ---------- responsive ---------- */
-@media (max-width: 720px) {
-  body {
-    line-height: 1.85;
-  }
-
+@media (max-width: 48rem) {
   .header-inner {
     padding: 10px 16px;
   }
@@ -540,15 +550,11 @@ img {
 
   .nav a {
     padding: 4px 9px;
-    font-size: 13px;
+    font-size: 0.8125rem;
   }
 
   html {
     scroll-padding-top: 108px;
-  }
-
-  .hero {
-    padding: 48px 0;
   }
 
   .hero-inner {
@@ -563,31 +569,13 @@ img {
   }
 
   .hero-photo img {
-    width: 160px;
+    width: clamp(9rem, 28vw, 11rem);
     height: auto;
   }
 
   .hero-name {
-    font-size: 30px;
     gap: 12px;
     margin-bottom: 26px;
-  }
-
-  .section {
-    padding: 56px 0;
-  }
-
-  .section-title {
-    font-size: 21px;
-    margin-bottom: 28px;
-  }
-
-  .project {
-    padding: 24px 20px;
-  }
-
-  .project-title {
-    font-size: 17px;
   }
 
   .career-row {
@@ -599,12 +587,8 @@ img {
     flex: none;
   }
 
-  .contact-panel {
-    padding: 24px 20px;
-  }
-
   .contact-heading {
-    font-size: 19px;
+    font-size: 1.1875rem;
     margin-bottom: 22px;
   }
 
@@ -619,6 +603,6 @@ img {
   }
 
   .contact-value {
-    font-size: 14px;
+    font-size: 0.875rem;
   }
 }
