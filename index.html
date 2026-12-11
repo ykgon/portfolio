@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- updated: 2026-12-10 -->
+<!-- updated: 2026-12-11 -->
 <html lang="ja">
   <head>
     <meta charset="utf-8" />
@@ -390,7 +390,28 @@
       <div class="inner">
         <p class="footer-name">権太祐樹</p>
         <p class="footer-role">Yuki Gonda</p>
+        <button type="button" id="analytics-settings" aria-controls="analytics-notice" hidden>アクセス解析の設定</button>
       </div>
     </footer>
+
+    <aside id="analytics-notice" aria-label="アクセス解析の設定" hidden>
+      <p>
+        サイト改善のため、同意いただいた場合に限り、Google アナリティクスで訪問数・流入元・CVのクリックを計測します。
+      </p>
+      <details>
+        <summary>Cookieとデータの取り扱い</summary>
+        <p>
+          Cookieの識別子、閲覧ページ、参照元、端末・ブラウザの情報、CVリンクのクリック情報をGoogleに送信します。
+          広告には利用しません。選択はこのブラウザに保存し、ページ下部の「アクセス解析の設定」からいつでも変更できます。
+          同意しなくてもすべての内容をご覧いただけます。
+          <a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener noreferrer">Googleによるデータの利用</a>
+        </p>
+      </details>
+      <div>
+        <button type="button" id="analytics-no">同意しない</button>
+        <button type="button" id="analytics-yes">同意する</button>
+      </div>
+    </aside>
+    <script src="measurement.js"></script>
   </body>
 </html>
