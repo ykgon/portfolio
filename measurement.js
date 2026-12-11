@@ -33,8 +33,8 @@
       analytics_storage: "granted", ad_storage: "denied",
       ad_user_data: "denied", ad_personalization: "denied",
     });
-    gtag("js", new Date());
-    gtag("config", id, {
+    // このストリームはタグ読み込み時に自動でページ表示を送るため、先に送信内容を設定する。
+    gtag("set", {
       page_title: "ポートフォリオ",
       page_location: page.href,
       page_referrer: /^https?:/.test(document.referrer) ? new URL(document.referrer).origin : "",
@@ -42,6 +42,7 @@
       allow_google_signals: false, allow_ad_personalization_signals: false,
       ...(page.searchParams.get("utm_campaign") === "measurement_test" && { debug_mode: true }),
     });
+    gtag("js", new Date());
     const tag = document.createElement("script");
     tag.async = true;
     tag.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
